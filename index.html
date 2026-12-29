@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bible Tower — Turnul Scripturii</title>
+  <meta name="description" content="Bible Tower — toate Scripturile publice, Vechiul și Noul Testament, epistolele și scrisorile despre Dumnezeu. Gata de lansare." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0b09;
+      --bg-elevated: #161411;
+      --bg-card: #1c1915;
+      --border: #2a2520;
+      --gold: #c9a227;
+      --gold-dim: #8a7020;
+      --text: #e8e0d5;
+      --text-muted: #9a9080;
+      --accent: #d4af37;
+      --success: #4a7c59;
+      --radius: 12px;
+      --shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(180deg, #1a1712 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--gold), #8b6914);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      box-shadow: 0 0 20px rgba(201, 162, 39, 0.3);
+    }
+
+    .logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-text span {
+      color: var(--gold);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    select, button, input {
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    select, input[type="text"] {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      min-width: 140px;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    button {
+      background: linear-gradient(135deg, var(--gold), #a88b1e);
+      color: #0c0b09;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(201, 162, 39, 0.35);
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: none;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.5rem;
+      min-height: calc(100vh - 80px);
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        order: 2;
+      }
+    }
+
+    /* Sidebar - Tower */
+    .sidebar {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      height: fit-content;
+      position: sticky;
+      top: 90px;
+    }
+
+    .sidebar h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .testament-tabs {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .testament-tabs button {
+      flex: 1;
+      padding: 0.45rem;
+      font-size: 0.8rem;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .testament-tabs button.active {
+      background: var(--gold);
+      color: #0c0b09;
+      border-color: var(--gold);
+    }
+
+    .book-list {
+      max-height: 420px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold-dim) transparent;
+    }
+
+    .book-item {
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: all 0.15s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .book-item:hover {
+      background: var(--bg-card);
+      color: var(--text);
+    }
+
+    .book-item.active {
+      background: rgba(201, 162, 39, 0.15);
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .book-item.epistle {
+      border-left: 3px solid var(--gold);
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 0.35rem;
+      margin-top: 1rem;
+    }
+
+    .chapter-btn {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chapter-btn:hover, .chapter-btn.active {
+      background: var(--gold);
+      color: #0c0b09;
+      border-color: var(--gold);
+    }
+
+    /* Main content */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .reader-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      box-shadow: var(--shadow);
+      min-height: 500px;
+    }
+
+    .reader-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .reader-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .reader-meta {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 0.25rem;
+    }
+
+    .verse {
+      display: flex;
+      gap: 0.85rem;
+      margin-bottom: 0.9rem;
+      padding: 0.35rem 0.5rem;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+
+    .verse:hover {
+      background: rgba(201, 162, 39, 0.06);
+    }
+
+    .verse-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 1.6rem;
+      font-size: 1.05rem;
+      user-select: none;
+    }
+
+    .verse-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--text-muted);
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Search */
+    .search-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .search-bar input {
+      flex: 1;
+    }
+
+    /* Notes */
+    .notes-section {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .notes-section h3 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 0.75rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .copyright-note {
+      font-size: 0.75rem;
+      margin-top: 0.5rem;
+      opacity: 0.7;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      transform: translateY(120%);
+      transition: transform 0.3s;
+      z-index: 200;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state .tower-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo" onclick="location.reload()">
+        <div class="logo-icon">⛪</div>
+        <div class="logo-text">Bible <span>Tower</span></div>
+      </a>
+      <div class="header-actions">
+        <select id="versionSelect" title="Traducere">
+          <option value="kjv">King James Version (KJV)</option>
+          <option value="web">World English Bible (WEB)</option>
+          <option value="asv">American Standard Version (ASV)</option>
+          <option value="ylt">Young's Literal Translation</option>
+          <option value="darby">Darby Translation</option>
+          <option value="lsg">Louis Segond (FR)</option>
+          <option value="rv1909">Reina-Valera 1909 (ES)</option>
+        </select>
+        <div class="search-bar" style="margin:0">
+          <input type="text" id="searchInput" placeholder="Caută verset (ex: John 3:16)" />
+          <button onclick="goToReference()">Mergi</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Sidebar - Tower Navigation -->
+    <aside class="sidebar">
+      <h2>🏰 Turnul</h2>
+      <div class="testament-tabs">
+        <button class="active" id="tabOT" onclick="showTestament('ot')">Vechiul</button>
+        <button id="tabNT" onclick="showTestament('nt')">Noul</button>
+      </div>
+      <div class="book-list" id="bookList"></div>
+      <div id="chapterSection" style="display:none">
+        <h3 style="font-size:0.95rem;color:var(--text-muted);margin:1rem 0 0.5rem">Capitole</h3>
+        <div class="chapter-grid" id="chapterGrid"></div>
+      </div>
+    </aside>
+
+    <!-- Main Reader -->
+    <main class="main">
+      <div class="reader-card" id="reader">
+        <div class="empty-state">
+          <div class="tower-icon">⛪</div>
+          <h2 style="font-family:'Cormorant Garamond',serif;margin-bottom:0.5rem">Bine ai venit în Bible Tower</h2>
+          <p>Alege o carte din turn pentru a începe citirea.<br>
+          Vechiul + Noul Testament • Epistolele • Traduceri publice</p>
+        </div>
+      </div>
+
+      <div class="notes-section">
+        <h3>📝 Note personale</h3>
+        <textarea id="notesArea" placeholder="Scrie gândurile tale aici... se salvează automat pe acest dispozitiv."></textarea>
+        <div style="margin-top:0.5rem;font-size:0.8rem;color:var(--text-muted)">
+          Notele se salvează local (localStorage). Nu părăsesc dispozitivul tău.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <p><strong>Bible Tower</strong> — Turnul Scripturii • Construit pentru un proiect demn de Elon Musk</p>
+    <p class="copyright-note">
+      Textele folosite sunt în domeniul public (KJV, WEB, ASV, etc.).  
+      Traducerile moderne protejate de copyright nu pot fi incluse integral din motive legale.  
+      API: midvash.com (public domain / open license).
+    </p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ========== DATA ==========
+    const BOOKS = {
+      ot: [
+        { id: "genesis", name: "Genesis", chapters: 50 },
+        { id: "exodus", name: "Exodus", chapters: 40 },
+        { id: "leviticus", name: "Leviticus", chapters: 27 },
+        { id: "numbers", name: "Numbers", chapters: 36 },
+        { id: "deuteronomy", name: "Deuteronomy", chapters: 34 },
+        { id: "joshua", name: "Joshua", chapters: 24 },
+        { id: "judges", name: "Judges", chapters: 21 },
+        { id: "ruth", name: "Ruth", chapters: 4 },
+        { id: "1-samuel", name: "1 Samuel", chapters: 31 },
+        { id: "2-samuel", name: "2 Samuel", chapters: 24 },
+        { id: "1-kings", name: "1 Kings", chapters: 22 },
+        { id: "2-kings", name: "2 Kings", chapters: 25 },
+        { id: "1-chronicles", name: "1 Chronicles", chapters: 29 },
+        { id: "2-chronicles", name: "2 Chronicles", chapters: 36 },
+        { id: "ezra", name: "Ezra", chapters: 10 },
+        { id: "nehemiah", name: "Nehemiah", chapters: 13 },
+        { id: "esther", name: "Esther", chapters: 10 },
+        { id: "job", name: "Job", chapters: 42 },
+        { id: "psalms", name: "Psalms", chapters: 150 },
+        { id: "proverbs", name: "Proverbs", chapters: 31 },
+        { id: "ecclesiastes", name: "Ecclesiastes", chapters: 12 },
+        { id: "song-of-solomon", name: "Song of Solomon", chapters: 8 },
+        { id: "isaiah", name: "Isaiah", chapters: 66 },
+        { id: "jeremiah", name: "Jeremiah", chapters: 52 },
+        { id: "lamentations", name: "Lamentations", chapters: 5 },
+        { id: "ezekiel", name: "Ezekiel", chapters: 48 },
+        { id: "daniel", name: "Daniel", chapters: 12 },
+        { id: "hosea", name: "Hosea", chapters: 14 },
+        { id: "joel", name: "Joel", chapters: 3 },
+        { id: "amos", name: "Amos", chapters: 9 },
+        { id: "obadiah", name: "Obadiah", chapters: 1 },
+        { id: "jonah", name: "Jonah", chapters: 4 },
+        { id: "micah", name: "Micah", chapters: 7 },
+        { id: "nahum", name: "Nahum", chapters: 3 },
+        { id: "habakkuk", name: "Habakkuk", chapters: 3 },
+        { id: "zephaniah", name: "Zephaniah", chapters: 3 },
+        { id: "haggai", name: "Haggai", chapters: 2 },
+        { id: "zechariah", name: "Zechariah", chapters: 14 },
+        { id: "malachi", name: "Malachi", chapters: 4 }
+      ],
+      nt: [
+        { id: "matthew", name: "Matthew", chapters: 28 },
+        { id: "mark", name: "Mark", chapters: 16 },
+        { id: "luke", name: "Luke", chapters: 24 },
+        { id: "john", name: "John", chapters: 21 },
+        { id: "acts", name: "Acts", chapters: 28 },
+        { id: "romans", name: "Romans", chapters: 16, epistle: true },
+        { id: "1-corinthians", name: "1 Corinthians", chapters: 16, epistle: true },
+        { id: "2-corinthians", name: "2 Corinthians", chapters: 13, epistle: true },
+        { id: "galatians", name: "Galatians", chapters: 6, epistle: true },
+        { id: "ephesians", name: "Ephesians", chapters: 6, epistle: true },
+        { id: "philippians", name: "Philippians", chapters: 4, epistle: true },
+        { id: "colossians", name: "Colossians", chapters: 4, epistle: true },
+        { id: "1-thessalonians", name: "1 Thessalonians", chapters: 5, epistle: true },
+        { id: "2-thessalonians", name: "2 Thessalonians", chapters: 3, epistle: true },
+        { id: "1-timothy", name: "1 Timothy", chapters: 6, epistle: true },
+        { id: "2-timothy", name: "2 Timothy", chapters: 4, epistle: true },
+        { id: "titus", name: "Titus", chapters: 3, epistle: true },
+        { id: "philemon", name: "Philemon", chapters: 1, epistle: true },
+        { id: "hebrews", name: "Hebrews", chapters: 13, epistle: true },
+        { id: "james", name: "James", chapters: 5, epistle: true },
+        { id: "1-peter", name: "1 Peter", chapters: 5, epistle: true },
+        { id: "2-peter", name: "2 Peter", chapters: 3, epistle: true },
+        { id: "1-john", name: "1 John", chapters: 5, epistle: true },
+        { id: "2-john", name: "2 John", chapters: 1, epistle: true },
+        { id: "3-john", name: "3 John", chapters: 1, epistle: true },
+        { id: "jude", name: "Jude", chapters: 1, epistle: true },
+        { id: "revelation", name: "Revelation", chapters: 22 }
+      ]
+    };
+
+    // State
+    let currentTestament = "ot";
+    let currentBook = null;
+    let currentChapter = 1;
+    let currentVersion = "kjv";
+
+    // ========== INIT ==========
+    document.addEventListener("DOMContentLoaded", () => {
+      renderBookList();
+      loadNotes();
+      document.getElementById("versionSelect").addEventListener("change", (e) => {
+        currentVersion = e.target.value;
+        if (currentBook) loadChapter(currentBook.id, currentChapter);
+      });
+      document.getElementById("notesArea").addEventListener("input", saveNotes);
+      document.getElementById("searchInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") goToReference();
+      });
+    });
+
+    // ========== UI ==========
+    function showTestament(t) {
+      currentTestament = t;
+      document.getElementById("tabOT").classList.toggle("active", t === "ot");
+      document.getElementById("tabNT").classList.toggle("active", t === "nt");
+      renderBookList();
+    }
+
+    function renderBookList() {
+      const list = document.getElementById("bookList");
+      list.innerHTML = "";
+      BOOKS[currentTestament].forEach(book => {
+        const el = document.createElement("div");
+        el.className = "book-item" + (book.epistle ? " epistle" : "") + (currentBook?.id === book.id ? " active" : "");
+        el.innerHTML = `<span>${book.name}</span>${book.epistle ? '<span style="font-size:0.7rem;opacity:0.7">✉</span>' : ""}`;
+        el.onclick = () => selectBook(book);
+        list.appendChild(el);
+      });
+    }
+
+    function selectBook(book) {
+      currentBook = book;
+      currentChapter = 1;
+      renderBookList();
+      renderChapters();
+      loadChapter(book.id, 1);
+    }
+
+    function renderChapters() {
+      const section = document.getElementById("chapterSection");
+      const grid = document.getElementById("chapterGrid");
+      section.style.display = "block";
+      grid.innerHTML = "";
+      for (let i = 1; i <= currentBook.chapters; i++) {
+        const btn = document.createElement("button");
+        btn.className = "chapter-btn" + (i === currentChapter ? " active" : "");
+        btn.textContent = i;
+        btn.onclick = () => {
+          currentChapter = i;
+          renderChapters();
+          loadChapter(currentBook.id, i);
+        };
+        grid.appendChild(btn);
+      }
+    }
+
+    // ========== API ==========
+    async function loadChapter(bookId, chapter) {
+      const reader = document.getElementById("reader");
+      reader.innerHTML = `<div class="loading"><div class="spinner"></div>Se încarcă ${currentBook.name} ${chapter}...</div>`;
+
+      try {
+        const url = `https://api.midvash.com/v1/${currentVersion}/${bookId}/${chapter}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("Nu s-a putut încărca capitolul");
+        const json = await res.json();
+        const data = json.data;
+        const verses = data.verses || [];
+        const copyright = json.meta?.copyright || "";
+
+        let html = `
+          <div class="reader-header">
+            <div>
+              <div class="reader-title">${data.bookName || currentBook.name} ${chapter}</div>
+              <div class="reader-meta">${currentVersion.toUpperCase()} • ${verses.length} versete • ${currentBook.epistle ? "Epistolă" : (currentTestament === "ot" ? "Vechiul Testament" : "Noul Testament")}</div>
+            </div>
+            <div style="display:flex;gap:0.5rem">
+              <button class="secondary" onclick="prevChapter()" ${chapter <= 1 ? "disabled" : ""}>← Prev</button>
+              <button class="secondary" onclick="nextChapter()" ${chapter >= currentBook.chapters ? "disabled" : ""}>Next →</button>
+            </div>
+          </div>
+          <div id="verses">
+        `;
+
+        verses.forEach((text, idx) => {
+          html += `
+            <div class="verse" id="v${idx+1}">
+              <span class="verse-num">${idx + 1}</span>
+              <span class="verse-text">${text}</span>
+            </div>
+          `;
+        });
+
+        html += `</div>
+          <div class="copyright-note" style="margin-top:2rem;padding-top:1rem;border-top:1px solid var(--border)">
+            ${copyright.replace(/\n/g, "<br>")}
+          </div>
+        `;
+
+        reader.innerHTML = html;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        reader.innerHTML = `
+          <div class="empty-state">
+            <div class="tower-icon">⚠️</div>
+            <h2>Eroare la încărcare</h2>
+            <p>${err.message}<br>Încearcă altă traducere sau verifică conexiunea.</p>
+          </div>
+        `;
+      }
+    }
+
+    function prevChapter() {
+      if (currentChapter > 1) {
+        currentChapter--;
+        renderChapters();
+        loadChapter(currentBook.id, currentChapter);
+      }
+    }
+
+    function nextChapter() {
+      if (currentChapter < currentBook.chapters) {
+        currentChapter++;
+        renderChapters();
+        loadChapter(currentBook.id, currentChapter);
+      }
+    }
+
+    // ========== SEARCH / REFERENCE ==========
+    function goToReference() {
+      const input = document.getElementById("searchInput").value.trim();
+      if (!input) return;
+
+      // Simple parser: "John 3:16" or "John 3" or "genesis 1"
+      const match = input.match(/^([1-3]?\s*[a-zA-Z\s-]+)\s+(\d+)(?::(\d+))?$/i);
+      if (!match) {
+        showToast("Format: Carte Capitol:Verset (ex: John 3:16)");
+        return;
+      }
+
+      let bookName = match[1].trim().toLowerCase().replace(/\s+/g, "-");
+      const chapter = parseInt(match[2]);
+      const verse = match[3] ? parseInt(match[3]) : null;
+
+      // Normalize common names
+      const aliases = {
+        "gen": "genesis", "exo": "exodus", "lev": "leviticus", "num": "numbers",
+        "deu": "deuteronomy", "jos": "joshua", "jdg": "judges", "rut": "ruth",
+        "1-sam": "1-samuel", "2-sam": "2-samuel", "1-kgs": "1-kings", "2-kgs": "2-kings",
+        "1-chr": "1-chronicles", "2-chr": "2-chronicles", "ezr": "ezra", "neh": "nehemiah",
+        "est": "esther", "job": "job", "psa": "psalms", "ps": "psalms", "pro": "proverbs",
+        "ecc": "ecclesiastes", "sng": "song-of-solomon", "isa": "isaiah", "jer": "jeremiah",
+        "lam": "lamentations", "ezk": "ezekiel", "dan": "daniel", "hos": "hosea",
+        "jol": "joel", "amo": "amos", "oba": "obadiah", "jon": "jonah", "mic": "micah",
+        "nam": "nahum", "hab": "habakkuk", "zep": "zephaniah", "hag": "haggai",
+        "zec": "zechariah", "mal": "malachi",
+        "mat": "matthew", "mrk": "mark", "luk": "luke", "jhn": "john", "act": "acts",
+        "rom": "romans", "1-cor": "1-corinthians", "2-cor": "2-corinthians",
+        "gal": "galatians", "eph": "ephesians", "php": "philippians", "col": "colossians",
+        "1-th": "1-thessalonians", "2-th": "2-thessalonians", "1-ti": "1-timothy",
+        "2-ti": "2-timothy", "tit": "titus", "phm": "philemon", "heb": "hebrews",
+        "jas": "james", "1-pe": "1-peter", "2-pe": "2-peter", "1-jn": "1-john",
+        "2-jn": "2-john", "3-jn": "3-john", "jud": "jude", "rev": "revelation",
+        "song": "song-of-solomon", "songs": "song-of-solomon", "psalm": "psalms"
+      };
+
+      if (aliases[bookName]) bookName = aliases[bookName];
+
+      // Find book
+      let found = null;
+      let testament = null;
+      for (const t of ["ot", "nt"]) {
+        found = BOOKS[t].find(b => b.id === bookName || b.name.toLowerCase() === bookName.replace(/-/g, " "));
+        if (found) {
+          testament = t;
+          break;
+        }
+      }
+
+      if (!found) {
+        showToast("Cartea nu a fost găsită. Încearcă numele complet (ex: John)");
+        return;
+      }
+
+      currentTestament = testament;
+      showTestament(testament);
+      selectBook(found);
+      currentChapter = Math.min(chapter, found.chapters);
+      renderChapters();
+      loadChapter(found.id, currentChapter).then(() => {
+        if (verse) {
+          setTimeout(() => {
+            const el = document.getElementById("v" + verse);
+            if (el) {
+              el.scrollIntoView({ behavior: "smooth", block: "center" });
+              el.style.background = "rgba(201, 162, 39, 0.2)";
+              setTimeout(() => el.style.background = "", 2500);
+            }
+          }, 400);
+        }
+      });
+    }
+
+    // ========== NOTES ==========
+    function saveNotes() {
+      localStorage.setItem("bible-tower-notes", document.getElementById("notesArea").value);
+    }
+
+    function loadNotes() {
+      const notes = localStorage.getItem("bible-tower-notes") || "";
+      document.getElementById("notesArea").value = notes;
+    }
+
+    // ========== TOAST ==========
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
+  </script>
+</body>
+</html>
